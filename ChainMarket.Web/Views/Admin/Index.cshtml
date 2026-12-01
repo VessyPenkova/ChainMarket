@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Административен панел";
+}
+
+<section class="catalog-page">
+
+    <header class="catalog-header">
+        <h1>Административен панел</h1>
+        <p>Успешен администраторски вход.</p>
+    </header>
+
+    <form asp-controller="Admin" asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-primary">
+            Изход
+        </button>
+    </form>
+
+</section>

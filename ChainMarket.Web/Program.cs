@@ -1,6 +1,7 @@
 using ChainMarket.Web.Data;
 using Microsoft.EntityFrameworkCore;
 using ChainMarket.Web.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,11 +14,25 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+    options.LoginPath = "/Admin/Login";
+    options.Cookie.Name = "ChainMarket.Admin";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.ExpireTimeSpan = TimeSpan.FromHours(2);
+});
+
+builder.Services.AddAuthorization();
+
 builder.Services.AddScoped<ShoppingCartService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ShoppingCartSessionStore>();
 
 builder.Services.AddScoped<CheckoutOrderService>();
+builder.Services.AddScoped<AdminAuthenticationService>();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -44,6 +59,8 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseSession();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

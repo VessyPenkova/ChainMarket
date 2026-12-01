@@ -84,6 +84,19 @@
                     &copy; @DateTime.Now.Year ChainMarket
                 </span>
 
+                @if (User.IsInRole("Administrator"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="text-light text-decoration-none">
+                        Административен панел
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Admin" asp-action="Login" class="text-light text-decoration-none">
+                        Администрация
+                    </a>
+                }
+
                 <span>
                     Created by
                     <strong class="chainmarket-developer">
