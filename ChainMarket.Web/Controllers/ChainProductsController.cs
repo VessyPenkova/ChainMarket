@@ -1,6 +1,7 @@
 ﻿
 using ChainMarket.Web.Data;
 using ChainMarket.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -67,6 +68,7 @@ namespace ChainMarket.Web.Controllers
         }
 
 
+        [Authorize(Roles = "Administrator")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -74,6 +76,7 @@ namespace ChainMarket.Web.Controllers
             return View();
         }
 
+        [Authorize(Roles = "Administrator")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create( [Bind("Name,CategoryId,ChainStandardId,ChainNomenclatureId,ChainCode")] ChainProduct product)
