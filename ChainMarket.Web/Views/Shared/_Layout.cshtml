@@ -60,6 +60,17 @@
                             </a>
                         </li>
 
+                        @if (User.IsInRole("Administrator"))
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="Admin" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-primary ms-lg-3">
+                                        Изход
+                                    </button>
+                                </form>
+                            </li>
+                        }
+
                     </ul>
                 </div>
 

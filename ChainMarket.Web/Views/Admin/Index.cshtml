@@ -4,15 +4,92 @@
 
 <section class="catalog-page">
 
-    <header class="catalog-header">
-        <h1>Административен панел</h1>
-        <p>Успешен администраторски вход.</p>
+    <header class="catalog-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1>Административен панел</h1>
+            <p>Управление на ChainMarket</p>
+        </div>
+
+      
     </header>
 
-    <form asp-controller="Admin" asp-action="Logout" method="post">
-        <button type="submit" class="btn btn-primary">
-            Изход
-        </button>
-    </form>
+    <div class="product-grid">
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Продукти</h2>
+                <p>Управление на продукти, номенклатури, цени и технически характеристики.</p>
+
+                <a asp-controller="ChainProducts" asp-action="Create" class="btn btn-primary mt-auto">
+                    Добави продукт →
+                </a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Доставчици</h2>
+                <p>Управление на доставчици и производители.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Входящи фактури</h2>
+                <p>Регистриране на доставки, покупни цени и получени количества.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Наличности</h2>
+                <p>Управление на складови наличности и движения на стоки.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Клиентски поръчки</h2>
+                <p>Преглед и обработка на клиентски поръчки.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Поръчки към доставчици</h2>
+                <p>Планиране и управление на покупки.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Бизнес анализи</h2>
+                <p>Продажби, приходи, печалба и анализ на търсенето.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Прогнозиране на покупки</h2>
+                <p>Препоръчителни количества и срокове за закупуване.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="product-info">
+                <h2 class="product-title">Интрастат</h2>
+                <p>Справки, кодове по КН и движение на стоки в ЕС.</p>
+                <button class="btn btn-secondary mt-auto" disabled>Предстои</button>
+            </div>
+        </div>
+
+    </div>
 
 </section>
