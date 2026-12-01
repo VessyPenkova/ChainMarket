@@ -7,8 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ChainMarket.Web.Controllers
 {
-    [Authorize(Roles = "Administrator")]
-    public class AdminController : Controller
+    public class AdminController : AdminBaseController
     {
         private readonly AdminAuthenticationService _authenticationService;
 
